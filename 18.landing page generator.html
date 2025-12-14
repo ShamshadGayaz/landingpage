@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #4cc9f0;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4ade80;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --gray-color: #6b7280;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark-color);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        header {
+            background-color: white;
+            padding: 1rem 2rem;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #f0f4ff;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #22c55e;
+        }
+
+        .container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 300px;
+            background-color: white;
+            border-right: 1px solid #e5e7eb;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-section {
+            background-color: #f9fafb;
+            border-radius: var(--border-radius);
+            padding: 1.2rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .sidebar-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .components {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .component {
+            background-color: white;
+            border: 2px dashed #d1d5db;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            text-align: center;
+            cursor: grab;
+            transition: var(--transition);
+        }
+
+        .component:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .component i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .component p {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .properties {
+            margin-top: 1rem;
+        }
+
+        .property-group {
+            margin-bottom: 1rem;
+        }
+
+        .property-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .property-group input,
+        .property-group select,
+        .property-group textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .property-group input:focus,
+        .property-group select:focus,
+        .property-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .color-option.active {
+            border-color: var(--dark-color);
+        }
+
+        /* Preview Area Styles */
+        .preview-container {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .preview-header h2 {
+            color: var(--primary-color);
+        }
+
+        .device-toggle {
+            display: flex;
+            background-color: #e5e7eb;
+            border-radius: 6px;
+            padding: 4px;
+        }
+
+        .device-toggle button {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .device-toggle button.active {
+            background-color: white;
+            color: var(--primary-color);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .preview-area {
+            flex: 1;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            position: relative;
+            min-height: 500px;
+        }
+
+        #preview {
+            width: 100%;
+            height: 100%;
+            border: none;
+            overflow-y: auto;
+        }
+
+        .preview-area.mobile #preview {
+            width: 375px;
+            margin: 0 auto;
+            border-left: 1px solid #e5e7eb;
+            border-right: 1px solid #e5e7eb;
+        }
+
+        .preview-area.tablet #preview {
+            width: 768px;
+            margin: 0 auto;
+            border-left: 1px solid #e5e7eb;
+            border-right: 1px solid #e5e7eb;
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--gray-color);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #d1d5db;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Sections List */
+        .sections-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .section-item {
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: var(--border-radius);
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .section-item:hover {
+            border-color: var(--primary-color);
+        }
+
+        .section-item .section-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-item .section-actions {
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .section-item:hover .section-actions {
+            opacity: 1;
+        }
+
+        .section-item .section-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray-color);
+            transition: var(--transition);
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-item .section-actions button:hover {
+            background-color: #f3f4f6;
+            color: var(--primary-color);
+        }
+
+        .section-item.dragging {
+            opacity: 0.5;
+            background-color: #f0f4ff;
+        }
+
+        .drop-zone {
+            border: 2px dashed var(--primary-color);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            text-align: center;
+            color: var(--primary-color);
+            margin: 10px 0;
+            background-color: rgba(67, 97, 238, 0.05);
+            display: none;
+        }
+
+        .drop-zone.active {
+            display: block;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            color: var(--primary-color);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-color);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .export-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .export-option {
+            border: 2px solid #e5e7eb;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .export-option:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .export-option i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .export-option h4 {
+            margin-bottom: 5px;
+        }
+
+        .code-preview {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 1rem;
+        }
+
+        .code-preview code {
+            white-space: pre;
+        }
+
+        footer {
+            background-color: white;
+            padding: 1rem 2rem;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                max-height: 300px;
+            }
+            
+            .preview-container {
+                padding: 1rem;
+            }
+            
+            .controls {
+                flex-wrap: wrap;
+            }
+            
+            .export-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-rocket"></i>
+            <span>Landing Page Builder</span>
+        </div>
+        <div class="controls">
+            <button class="btn btn-secondary" id="clearBtn">
+                <i class="fas fa-trash"></i> Clear All
+            </button>
+            <button class="btn btn-primary" id="exportBtn">
+                <i class="fas fa-download"></i> Export HTML
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar with components and properties -->
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <h3><i class="fas fa-puzzle-piece"></i> Page Sections</h3>
+                <div class="components" id="components">
+                    <div class="component" data-type="hero">
+                        <i class="fas fa-star"></i>
+                        <p>Hero</p>
+                    </div>
+                    <div class="component" data-type="features">
+                        <i class="fas fa-th-list"></i>
+                        <p>Features</p>
+                    </div>
+                    <div class="component" data-type="services">
+                        <i class="fas fa-concierge-bell"></i>
+                        <p>Services</p>
+                    </div>
+                    <div class="component" data-type="testimonials">
+                        <i class="fas fa-comment-alt"></i>
+                        <p>Testimonials</p>
+                    </div>
+                    <div class="component" data-type="pricing">
+                        <i class="fas fa-tags"></i>
+                        <p>Pricing</p>
+                    </div>
+                    <div class="component" data-type="contact">
+                        <i class="fas fa-envelope"></i>
+                        <p>Contact</p>
+                    </div>
+                    <div class="component" data-type="team">
+                        <i class="fas fa-users"></i>
+                        <p>Team</p>
+                    </div>
+                    <div class="component" data-type="footer">
+                        <i class="fas fa-shoe-prints"></i>
+                        <p>Footer</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fas fa-sliders-h"></i> Page Properties</h3>
+                <div class="properties">
+                    <div class="property-group">
+                        <label for="pageTitle">Page Title</label>
+                        <input type="text" id="pageTitle" value="My Awesome Landing Page">
+                    </div>
+                    <div class="property-group">
+                        <label for="primaryColor">Primary Color</label>
+                        <div class="color-picker">
+                            <div class="color-option active" style="background-color: #4361ee;" data-color="#4361ee"></div>
+                            <div class="color-option" style="background-color: #3a0ca3;" data-color="#3a0ca3"></div>
+                            <div class="color-option" style="background-color: #7209b7;" data-color="#7209b7"></div>
+                            <div class="color-option" style="background-color: #f72585;" data-color="#f72585"></div>
+                            <div class="color-option" style="background-color: #4cc9f0;" data-color="#4cc9f0"></div>
+                            <div class="color-option" style="background-color: #06d6a0;" data-color="#06d6a0"></div>
+                        </div>
+                    </div>
+                    <div class="property-group">
+                        <label for="fontFamily">Font Family</label>
+                        <select id="fontFamily">
+                            <option value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">Segoe UI</option>
+                            <option value="Arial, Helvetica, sans-serif">Arial</option>
+                            <option value="'Georgia', serif">Georgia</option>
+                            <option value="'Courier New', monospace">Courier New</option>
+                            <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fas fa-layer-group"></i> Manage Sections</h3>
+                <div class="sections-list" id="sectionsList">
+                    <div class="drop-zone" id="dropZone">
+                        <i class="fas fa-arrow-down"></i>
+                        <p>Drop section here to reorder</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Area -->
+        <div class="preview-container">
+            <div class="preview-header">
+                <h2><i class="fas fa-eye"></i> Live Preview</h2>
+                <div class="device-toggle">
+                    <button class="active" data-device="desktop">Desktop</button>
+                    <button data-device="tablet">Tablet</button>
+                    <button data-device="mobile">Mobile</button>
+                </div>
+            </div>
+            <div class="preview-area active" id="previewArea">
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-plus-circle"></i>
+                    <h3>No sections added yet</h3>
+                    <p>Drag and drop sections from the sidebar to start building your landing page</p>
+                </div>
+                <iframe id="preview"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-download"></i> Export Your Landing Page</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <div class="export-option" data-export="html">
+                        <i class="fas fa-code"></i>
+                        <h4>HTML File</h4>
+                        <p>Download as a standalone HTML file</p>
+                    </div>
+                    <div class="export-option" data-export="code">
+                        <i class="fas fa-copy"></i>
+                        <h4>Copy Code</h4>
+                        <p>Copy HTML code to clipboard</p>
+                    </div>
+                </div>
+                <h3>HTML Code Preview</h3>
+                <div class="code-preview">
+                    <code id="codePreview"></code>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Landing Page Generator &copy; 2023 | Drag and drop to create beautiful landing pages</p>
+    </footer>
+
+    <script>
+        // State management
+        const state = {
+            sections: [],
+            pageTitle: 'My Awesome Landing Page',
+            primaryColor: '#4361ee',
+            fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+            currentDraggedSection: null,
+            dropZoneIndex: null
+        };
+
+        // DOM Elements
+        const components = document.getElementById('components');
+        const sectionsList = document.getElementById('sectionsList');
+        const preview = document.getElementById('preview');
+        const emptyState = document.getElementById('emptyState');
+        const previewArea = document.getElementById('previewArea');
+        const exportModal = document.getElementById('exportModal');
+        const exportBtn = document.getElementById('exportBtn');
+        const modalClose = document.getElementById('modalClose');
+        const clearBtn = document.getElementById('clearBtn');
+        const codePreview = document.getElementById('codePreview');
+        const dropZone = document.getElementById('dropZone');
+        const pageTitleInput = document.getElementById('pageTitle');
+        const fontFamilySelect = document.getElementById('fontFamily');
+        const colorOptions = document.querySelectorAll('.color-option');
+        const deviceToggleButtons = document.querySelectorAll('.device-toggle button');
+
+        // Initialize the app
+        function init() {
+            setupEventListeners();
+            updatePreview();
+            updateSectionsList();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Component drag start
+            components.addEventListener('dragstart', (e) => {
+                if (e.target.classList.contains('component')) {
+                    e.target.classList.add('dragging');
+                    e.dataTransfer.setData('text/plain', e.target.dataset.type);
+                }
+            });
+
+            components.addEventListener('dragend', (e) => {
+                if (e.target.classList.contains('component')) {
+                    e.target.classList.remove('dragging');
+                }
+            });
+
+            // Preview area as drop target
+            previewArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+            });
+
+            previewArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const sectionType = e.dataTransfer.getData('text/plain');
+                if (sectionType) {
+                    addSection(sectionType);
+                    updatePreview();
+                    updateSectionsList();
+                }
+            });
+
+            // Sections list drag and drop
+            sectionsList.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                const afterElement = getDragAfterElement(sectionsList, e.clientY);
+                const draggable = document.querySelector('.section-item.dragging');
+                
+                if (afterElement == null) {
+                    dropZone.classList.add('active');
+                    state.dropZoneIndex = state.sections.length;
+                } else {
+                    const sectionId = afterElement.dataset.id;
+                    const index = state.sections.findIndex(s => s.id === sectionId);
+                    state.dropZoneIndex = index;
+                    
+                    // Position the drop zone
+                    dropZone.classList.add('active');
+                    if (index === 0) {
+                        sectionsList.insertBefore(dropZone, afterElement);
+                    } else {
+                        sectionsList.insertBefore(dropZone, afterElement.nextSibling);
+                    }
+                }
+            });
+
+            sectionsList.addEventListener('dragleave', (e) => {
+                if (!sectionsList.contains(e.relatedTarget)) {
+                    dropZone.classList.remove('active');
+                }
+            });
+
+            sectionsList.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('active');
+                
+                if (state.currentDraggedSection && state.dropZoneIndex !== null) {
+                    moveSection(state.currentDraggedSection, state.dropZoneIndex);
+                    updatePreview();
+                    updateSectionsList();
+                }
+                
+                state.currentDraggedSection = null;
+                state.dropZoneIndex = null;
+            });
+
+            // Page properties changes
+            pageTitleInput.addEventListener('input', (e) => {
+                state.pageTitle = e.target.value;
+                updatePreview();
+            });
+
+            fontFamilySelect.addEventListener('change', (e) => {
+                state.fontFamily = e.target.value;
+                updatePreview();
+            });
+
+            colorOptions.forEach(option => {
+                option.addEventListener('click', (e) => {
+                    colorOptions.forEach(o => o.classList.remove('active'));
+                    e.target.classList.add('active');
+                    state.primaryColor = e.target.dataset.color;
+                    updatePreview();
+                });
+            });
+
+            // Device toggle
+            deviceToggleButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    deviceToggleButtons.forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    
+                    const device = e.target.dataset.device;
+                    previewArea.className = 'preview-area';
+                    previewArea.classList.add(device);
+                });
+            });
+
+            // Export modal
+            exportBtn.addEventListener('click', () => {
+                showExportModal();
+            });
+
+            modalClose.addEventListener('click', () => {
+                exportModal.classList.remove('active');
+            });
+
+            // Clear all
+            clearBtn.addEventListener('click', () => {
+                if (confirm('Are you sure you want to clear all sections?')) {
+                    state.sections = [];
+                    updatePreview();
+                    updateSectionsList();
+                }
+            });
+
+            // Export options
+            document.querySelectorAll('.export-option').forEach(option => {
+                option.addEventListener('click', (e) => {
+                    const exportType = e.currentTarget.dataset.export;
+                    exportPage(exportType);
+                });
+            });
+        }
+
+        // Add a new section
+        function addSection(type) {
+            const section = {
+                id: Date.now().toString(),
+                type: type,
+                title: getDefaultTitle(type),
+                content: getDefaultContent(type),
+                config: getDefaultConfig(type)
+            };
+            
+            state.sections.push(section);
+            emptyState.style.display = 'none';
+        }
+
+        // Move a section to a new position
+        function moveSection(sectionId, newIndex) {
+            const currentIndex = state.sections.findIndex(s => s.id === sectionId);
+            if (currentIndex === -1) return;
+            
+            const section = state.sections[currentIndex];
+            state.sections.splice(currentIndex, 1);
+            state.sections.splice(newIndex, 0, section);
+        }
+
+        // Update the preview iframe
+        function updatePreview() {
+            const html = generateHTML();
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            preview.src = url;
+        }
+
+        // Update the sections list
+        function updateSectionsList() {
+            sectionsList.innerHTML = '';
+            
+            if (state.sections.length === 0) {
+                emptyState.style.display = 'flex';
+                dropZone.style.display = 'none';
+                return;
+            }
+            
+            state.sections.forEach((section, index) => {
+                const sectionItem = document.createElement('div');
+                sectionItem.className = 'section-item';
+                sectionItem.dataset.id = section.id;
+                sectionItem.draggable = true;
+                
+                sectionItem.innerHTML = `
+                    <div class="section-info">
+                        <i class="fas fa-grip-vertical" style="color: ${state.primaryColor}; cursor: grab;"></i>
+                        <div>
+                            <strong>${section.title}</strong>
+                            <div style="font-size: 0.8rem; color: #6b7280;">${section.type.charAt(0).toUpperCase() + section.type.slice(1)} Section</div>
+                        </div>
+                    </div>
+                    <div class="section-actions">
+                        <button class="edit-btn" data-id="${section.id}">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="delete-btn" data-id="${section.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                sectionsList.appendChild(sectionItem);
+                
+                // Add drag events
+                sectionItem.addEventListener('dragstart', (e) => {
+                    sectionItem.classList.add('dragging');
+                    state.currentDraggedSection = section.id;
+                });
+                
+                sectionItem.addEventListener('dragend', (e) => {
+                    sectionItem.classList.remove('dragging');
+                    dropZone.classList.remove('active');
+                });
+                
+                // Delete button
+                const deleteBtn = sectionItem.querySelector('.delete-btn');
+                deleteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    deleteSection(section.id);
+                });
+                
+                // Edit button
+                const editBtn = sectionItem.querySelector('.edit-btn');
+                editBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    editSection(section.id);
+                });
+            });
+            
+            // Add drop zone at the end
+            sectionsList.appendChild(dropZone);
+        }
+
+        // Delete a section
+        function deleteSection(id) {
+            state.sections = state.sections.filter(section => section.id !== id);
+            updatePreview();
+            updateSectionsList();
+        }
+
+        // Edit a section
+        function editSection(id) {
+            const section = state.sections.find(s => s.id === id);
+            if (!section) return;
+            
+            const newTitle = prompt('Enter new section title:', section.title);
+            if (newTitle) {
+                section.title = newTitle;
+                updatePreview();
+                updateSectionsList();
+            }
+        }
+
+        // Show export modal
+        function showExportModal() {
+            const html = generateHTML();
+            codePreview.textContent = html;
+            exportModal.classList.add('active');
+        }
+
+        // Export the page
+        function exportPage(type) {
+            const html = generateHTML();
+            
+            if (type === 'html') {
+                downloadFile('landing-page.html', html);
+                alert('Landing page downloaded successfully!');
+            } else if (type === 'code') {
+                navigator.clipboard.writeText(html)
+                    .then(() => {
+                        alert('HTML code copied to clipboard!');
+                    })
+                    .catch(err => {
+                        console.error('Failed to copy: ', err);
+                        alert('Failed to copy code. Please try again.');
+                    });
+            }
+            
+            exportModal.classList.remove('active');
+        }
+
+        // Helper function to download a file
+        function downloadFile(filename, content) {
+            const blob = new Blob([content], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Helper function for drag and drop positioning
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.section-item:not(.dragging)')];
+            
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+                
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+
+        // Generate the complete HTML for the landing page
+        function generateHTML() {
+            let sectionsHTML = '';
+            
+            state.sections.forEach(section => {
+                sectionsHTML += generateSectionHTML(section);
+            });
+            
+            return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${state.pageTitle}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: ${state.primaryColor};
+            --secondary-color: ${darkenColor(state.primaryColor, 20)};
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6b7280;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: ${state.fontFamily};
+        }
+        
+        body {
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray-color);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            text-align: center;
+            padding: 120px 0;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .hero-btns .btn-secondary {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .hero-btns .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+        
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background-color: #f8f9fa;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .pricing-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 50px 30px;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            border: 2px solid #e5e7eb;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .pricing-card.featured {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+        
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .pricing-header {
+            margin-bottom: 30px;
+        }
+        
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .price-period {
+            color: var(--gray-color);
+            font-size: 1rem;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+        }
+        
+        .pricing-features li i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        /* Contact Section */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 50px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            text-align: center;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+        
+        .member-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: white;
+        }
+        
+        .team-member h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .team-member p {
+            color: var(--gray-color);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .footer-about p {
+            color: #d1d5db;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links h4 {
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #d1d5db;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-btns .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .contact-form {
+                padding: 30px;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    ${sectionsHTML}
+    
+    <script>
+        // Simple script for form submission
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your message! In a real application, this would be sent to a server.');
+                    this.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>`;
+        }
+
+        // Generate HTML for a specific section
+        function generateSectionHTML(section) {
+            const templates = {
+                hero: `
+                    <section class="hero">
+                        <div class="container">
+                            <h1>Welcome to ${section.title}</h1>
+                            <p>${section.content}</p>
+                            <div class="hero-btns">
+                                <a href="#contact" class="btn">Get Started</a>
+                                <a href="#features" class="btn btn-secondary">Learn More</a>
+                            </div>
+                        </div>
+                    </section>
+                `,
+                features: `
+                    <section id="features">
+                        <div class="container">
+                            <div class="section-title">
+                                <h2>${section.title}</h2>
+                                <p>Discover our amazing features that will help you achieve your goals faster and more efficiently.</p>
+                            </div>
+                            <div class="features-grid">
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-rocket"></i>
+                                    </div>
+                                    <h3>Fast & Efficient</h3>
+                                    <p>Our platform is designed for speed and efficiency, helping you save time and resources.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <h3>Secure & Reliable</h3>
+                                    <p>Your data is protected with enterprise-grade security and 99.9% uptime guarantee.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <h3>User-Friendly</h3>
+                                    <p>Intuitive interface that makes it easy for anyone to use, regardless of technical skill.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                `,
+                services: `
+                    <section id="services" style="background-color: #f8f9fa;">
+                        <div class="container">
+                            <div class="section-title">
+                                <h2>${section.title}</h2>
+                                <p>We offer a wide range of services to meet your business needs and help you grow.</p>
+                            </div>
+                            <div class="services-grid">
+                                <div class="service-card">
+                                    <div class="service-icon">
+                                        <i class="fas fa-paint-brush"></i>
+                                    </div>
+                                    <h3>Web Design</h3>
+                                    <p>Beautiful, responsive websites that work perfectly on all devices and screen sizes.</p>
+                                    <a href="#" class="btn" style="margin-top: 15px; padding: 10px 20px;">Learn More</a>
+                                </div>
+                                <div class="service-card">
+                                    <div class="service-icon">
+                                        <i class="fas fa-code"></i>
+                                    </div>
+                                    <h3>Web Development</h3>
+                                    <p>Robust web applications built with modern technologies and best practices.</p>
+                                    <a href="#" class="btn" style="margin-top: 15px; padding: 10px 20px;">Learn More</a>
+                                </div>
+                                <div class="service-card">
+                                    <div class="service-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <h3>Digital Marketing</h3>
+                                    <p>Strategic marketing campaigns to increase your online visibility and grow your business.</p>
+                                    <a href="#" class="btn" style="margin-top: 15px; padding: 10px 20px;">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                `,
+                testimonials: `
+                    <section id="testimonials" class="testimonials">
+                        <div class="container">
+                            <div class="section-title">
+                                <h2>${section.title}</h2>
+                                <p>See what our customers have to say about their experience working with us.</p>
+                            </div>
+                            <div class="testimonials-grid">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-text">
+                                        "This service completely transformed our online presence. Our website traffic increased by 300% in just 3 months! The team was professional and delivered beyond our expectations."
+                                    </div>
+                                    <div class="testimonial-author">
+                                        <div class="author-avatar">JS</div>
+                                        <div>
+                                            <h4>John Smith</h4>
+                                            <p>CEO, TechCorp</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="testimonial-card">
+                                    <div class="testimonial-text">
+                                        "The platform is intuitive and easy to use. Customer support is excellent and always available when we need help. Highly recommended for any business!"
+                                    </div>
+                                    <div class="testimonial-author">
+                                        <div class="author-avatar">MD</div>
+                                        <div>
+                                            <h4>Maria Davis</h4>
+                                            <p>Marketing Director, InnovateCo</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="testimonial-card">
+                                    <div class="testimonial-text">
+                                        "Outstanding results and excellent customer service. They truly care about their clients' success. Our conversion rate improved by 150% after implementing their solutions."
+                                    </div>
+                                    <div class="testimonial-author">
+                                        <div class="author-avatar">RJ</div>
+                                        <div>
+                                            <h4>Robert Johnson</h4>
+                                            <p>Founder, StartupXYZ</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                `,
+                pricing: `
+                    <section id="pricing">
+                        <div class="container">
+                            <div class="section-title">
+                                <h2>${section.title}</h2>
+                                <p>Choose the plan that's right for your business. All plans include our core features.</p>
+                            </div>
+                            <div class="pricing-grid">
+                                <div class="pricing-card">
+                                    <div class="pricing-header">
+                                        <h3>Basic</h3>
+                                        <div class="price">$19<span class="price-period">/month</span></div>
+                                    </div>
+                                    <ul class="pricing-features">
+                                        <li><i class="fas fa-check"></i> Up to 5 users</li>
+                                        <li><i class="fas fa-check"></i> Basic analytics</li>
+                                        <li><i class="fas fa-check"></i> Email support</li>
+                                        <li><i class="fas fa-check"></i> 5GB storage</li>
+                                        <li><i class="fas fa-times"></i> Custom integrations</li>
+                                    </ul>
+                                    <a href="#" class="btn" style="width: 100%;">Get Started</a>
+                                </div>
+                                <div class="pricing-card featured">
+                                    <div class="pricing-badge">Most Popular</div>
+                                    <div class="pricing-header">
+                                        <h3>Pro</h3>
+                                        <div class="price">$49<span class="price-period">/month</span></div>
+                                    </div>
+                                    <ul class="pricing-features">
+                                        <li><i class="fas fa-check"></i> Up to 20 users</li>
+                                        <li><i class="fas fa-check"></i> Advanced analytics</li>
+                                        <li><i class="fas fa-check"></i> Priority support</li>
+                                        <li><i class="fas fa-check"></i> 50GB storage</li>
+                                        <li><i class="fas fa-check"></i> Custom integrations</li>
+                                    </ul>
+                                    <a href="#" class="btn" style="width: 100%;">Get Started</a>
+                                </div>
+                                <div class="pricing-card">
+                                    <div class="pricing-header">
+                                        <h3>Enterprise</h3>
+                                        <div class="price">$99<span class="price-period">/month</span></div>
+                                    </div>
+                                    <ul class="pricing-features">
+                                        <li><i class="fas fa-check"></i> Unlimited users</li>
+                                        <li><i class="fas fa-check"></i> Full analytics suite</li>
+                                        <li><i class="fas fa-check"></i> 24/7 phone support</li>
+                                        <li><i class="fas fa-check"></i> 500GB storage</li>
+                                        <li><i class="fas fa-check"></i> Custom solutions</li>
+                                    </ul>
+                                    <a href="#" class="btn" style="width: 100%;">Contact Sales</a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                `,
+                contact: `
+                    <section id="contact">
+                        <div class="container">
+                            <div class="section-title">
+                                <h2>${section.title}</h2>
+                                <p>Get in touch with us. We'd love to hear from you and answer any questions you may have.</p>
+                            </div>
+                            <div class="contact-form">
+                                <form id="contactForm">
+                                    <div class="form-group">
+                                        <label for="name">Full Name</label>
+                                        <input type="text" id="name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email">Email Address</label>
+                                        <input type="email" id="email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="subject">Subject</label>
+                                        <input type="text" id="subject" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="message">Your Message</label>
+                                        <textarea id="message" rows="5" required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn" style="width: 100%; padding: 15px;">Send Message</button>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+                `,
+                team: `
+                    <section id="team" style="background-color: #f8f9fa;">
+                        <div class="container">
+                            <div class="section-title">
+                                <h2>${section.title}</h2>
+                                <p>Meet our talented team of professionals dedicated to helping you succeed.</p>
+                            </div>
+                            <div class="team-grid">
+                                <div class="team-member">
+                                    <div class="member-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <h3>Alex Johnson</h3>
+                                    <p>CEO & Founder</p>
+                                    <p style="margin-top: 10px; font-size: 0.9rem;">10+ years of experience in web development and digital marketing.</p>
+                                </div>
+                                <div class="team-member">
+                                    <div class="member-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <h3>Sarah Williams</h3>
+                                    <p>Lead Designer</p>
+                                    <p style="margin-top: 10px; font-size: 0.9rem;">Specializes in creating beautiful, user-friendly interfaces.</p>
+                                </div>
+                                <div class="team-member">
+                                    <div class="member-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <h3>Michael Chen</h3>
+                                    <p>Lead Developer</p>
+                                    <p style="margin-top: 10px; font-size: 0.9rem;">Expert in modern web technologies and scalable solutions.</p>
+                                </div>
+                                <div class="team-member">
+                                    <div class="member-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <h3>Emily Davis</h3>
+                                    <p>Marketing Director</p>
+                                    <p style="margin-top: 10px; font-size: 0.9rem;">Drives growth through strategic marketing campaigns.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                `,
+                footer: `
+                    <footer>
+                        <div class="container">
+                            <div class="footer-content">
+                                <div class="footer-about">
+                                    <div class="footer-logo">${state.pageTitle}</div>
+                                    <p>Creating beautiful, functional landing pages that convert visitors into customers. We help businesses establish a strong online presence.</p>
+                                    <div class="social-icons">
+                                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                        <a href="#"><i class="fab fa-twitter"></i></a>
+                                        <a href="#"><i class="fab fa-instagram"></i></a>
+                                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                        <a href="#"><i class="fab fa-youtube"></i></a>
+                                    </div>
+                                </div>
+                                <div class="footer-links">
+                                    <h4>Quick Links</h4>
+                                    <ul>
+                                        <li><a href="#">Home</a></li>
+                                        <li><a href="#features">Features</a></li>
+                                        <li><a href="#services">Services</a></li>
+                                        <li><a href="#pricing">Pricing</a></li>
+                                        <li><a href="#contact">Contact</a></li>
+                                    </ul>
+                                </div>
+                                <div class="footer-links">
+                                    <h4>Legal</h4>
+                                    <ul>
+                                        <li><a href="#">Privacy Policy</a></li>
+                                        <li><a href="#">Terms of Service</a></li>
+                                        <li><a href="#">Cookie Policy</a></li>
+                                        <li><a href="#">Disclaimer</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="copyright">
+                                <p>&copy; 2023 ${state.pageTitle}. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #f72585;"></i></p>
+                            </div>
+                        </div>
+                    </footer>
+                `
+            };
+            
+            return templates[section.type] || '';
+        }
+
+        // Helper functions
+        function getDefaultTitle(type) {
+            const titles = {
+                hero: 'My Awesome Product',
+                features: 'Our Key Features',
+                services: 'Our Services',
+                testimonials: 'Customer Testimonials',
+                pricing: 'Simple, Transparent Pricing',
+                contact: 'Get In Touch',
+                team: 'Meet Our Team',
+                footer: 'Footer'
+            };
+            return titles[type] || 'Section Title';
+        }
+
+        function getDefaultContent(type) {
+            const contents = {
+                hero: 'Create stunning landing pages with our drag-and-drop builder. No coding skills required. Launch your perfect website in minutes.',
+                features: 'Our platform offers everything you need to build, launch, and grow your online presence.',
+                services: 'We provide comprehensive solutions to help your business thrive in the digital world.',
+                testimonials: 'Don\'t just take our word for it. Here\'s what our customers have to say.',
+                pricing: 'Choose the perfect plan for your needs. All plans include a 30-day money-back guarantee.',
+                contact: 'Have questions? We\'re here to help. Send us a message and we\'ll respond as soon as possible.',
+                team: 'Our team of experts is passionate about helping businesses succeed online.',
+                footer: 'Connect with us on social media for the latest updates and news.'
+            };
+            return contents[type] || 'Section content goes here.';
+        }
+
+        function getDefaultConfig(type) {
+            return {};
+        }
+
+        function darkenColor(color, percent) {
+            // Simplified darken function for demo
+            if (color === '#4361ee') return '#3a0ca3';
+            if (color === '#3a0ca3') return '#2a0877';
+            if (color === '#7209b7') return '#560a86';
+            if (color === '#f72585') return '#b5179e';
+            if (color === '#4cc9f0') return '#3a86ff';
+            if (color === '#06d6a0') return '#049a6e';
+            return color;
+        }
+
+        // Initialize the app
+        init();
+    </script>
+</body>
+</html>
